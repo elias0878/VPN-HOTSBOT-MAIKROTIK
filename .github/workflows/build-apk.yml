@@ -1,0 +1,24 @@
+name: Build Fixed HotSpot APK
+on:
+  push:
+    paths:
+      - 'FIXED-APK-V2/**'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build debug APK
+        working-directory: FIXED-APK-V2
+        run: chmod +x ./gradlew && ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MikroTik-HotSpot-FIXED-v2-debug
+          path: FIXED-APK-V2/app/build/outputs/apk/debug/app-debug.apk
